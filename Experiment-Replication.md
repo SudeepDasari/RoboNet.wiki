@@ -25,3 +25,10 @@ The code can be run by executing:
 
 
 # Inverse Model
+For the inverse model experiments, we evaluate the same model, trained on both Sawyer and Franka data, on both robots. 
+## Sawyer
+The experiment file and model for the Sawyer experiments can be found at https://drive.google.com/drive/folders/1pmzgIX8604Z-v-Go7Nbe5K4hH1_884g4?usp=sharing
+
+To run on the robot, modify the `model_restore_path` in the Python experiment file provided above to point at the location of the model on your machine. Then run
+
+`rosrun foresight_rospkg run_robot.py <robot_name> <path to experiment file> --benchmark`
