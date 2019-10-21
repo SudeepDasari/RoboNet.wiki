@@ -33,3 +33,6 @@ sawyer_files = sawyer_data.get_shuffled_files()                     # gets shuff
 
 # Loading Data into TensorFlow
 At some point you'll likely want to use this data for training models. 
+
+# Building a Robotics Environment
+ADD LINK
