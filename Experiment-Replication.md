@@ -8,9 +8,9 @@
 
 For the view generalization experiments, we evaluate two models: one trained on Sawyer data with only the front viewpoint, and another trained on all Sawyer data (including multiple viewpoints). The experiment files and models for both setups can be found at:
 
-_Only front view: _https://drive.google.com/open?id=18D4xqMCd6ypRdXXMimQVmSazhL4modOg
+_Only front view:_ https://drive.google.com/open?id=18D4xqMCd6ypRdXXMimQVmSazhL4modOg
 
-_All views: https://drive.google.com/open?id=1Jl8bAxB7OQ5EPu6r4Tq9DQVkPp3n5XUr
+_All views:_ https://drive.google.com/open?id=1Jl8bAxB7OQ5EPu6r4Tq9DQVkPp3n5XUr
 
 To run benchmarks for these experiments, execute
 `rosrun foresight_rospkg run_robot.py <robot_name> <path to experiment file> --benchmark`
