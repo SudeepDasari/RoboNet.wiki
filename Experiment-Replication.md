@@ -3,7 +3,7 @@
 # Visual Foresight
 
 ## Sawyer
-Before running Sawyer experiments, make sure to start the required ROS nodes for the camera, gripper (if applicable) and Sawyer impedance control by running the following commands:
+Before running Sawyer experiments, make sure to start the required ROS nodes for the camera, gripper (if applicable), and Sawyer impedance control by running the following commands:
 ```
 # in a new intera terminal
 roslaunch foresight_rospkg start_cameras.launch   # run cameras
