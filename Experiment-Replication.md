@@ -47,6 +47,54 @@ The code can be run by executing:
 
 ## Kuka
 
+Running the Kuka experiments requires a communication setup with the arm which is compatible with the MoveIt ROS interface. In our experiments, we used the following ROS-FRI wrapper which has some dependencies on Kuka infrastructure for which a custom solution is currently required:
+https://github.com/tdinesh/iiwa_hw_fri/tree/devel_velocity_control
+
+The experiments also require the cameras to stream over ROS topics which will be picked up by the visual foresight package. Any package which publishes camera streams on ROS topics will work with the existing experiment file provided below (kuka_scratch.py) as long as the topics are specified in the ‘camera_topics’ hyperparameter. We used the usb_cam package:
+http://wiki.ros.org/usb_cam
+The launch file for this library used in our experiments is available here:
+<insert>
+
+With the specific MoveIt wrapper and camera stream libraries we used, the following commands setup the Kuka experiments.
+
+```
+# in a new terminal - launch the FRI driver
+roslaunch iiwa_hw_fri fri_driver.launch
+# in a new terminal - launch the MoveIt wrapper
+roslaunch iiwa_hw_fri moveit_grl.launch
+# in a new terminal - launch the camera drive
+roslaunch usb_cam kuka_camera.launch
+```
+
+In general, the following commands will setup the Kuka experiments for arbitrary choices of MoveIt wrapper and camera stream libraries.
+
+```
+# in a new terminal - launch the FRI driver
+roslaunch <fri_package> <fri_driver.launch>
+# in a new terminal - launch the MoveIt wrapper
+roslaunch <fri_package> <move_it_fri_wrapper.launch>
+# in a new terminal - launch the camera drive
+roslaunch <camera launch package> <camera.launch>
+```
+
+The MoveIt ROS interface brings up the robot’s current configuration in Rviz. If the system is ready to run control experiments, the Rviz model of the robot should display in the same configuration as the physical robot. 
+
+A template experiment file and the trained models can be found at:
+
+https://drive.google.com/drive/folders/1j6D_PRw071P9UN9qg9NutKut2cq1cNk8?usp=sharing
+
+The included models are associated as follows with the experiments in the paper:
+
+_Kuka (N=400)_: kuka_400.zip
+
+_Kuka (N=1800)_: kuka_1800.zip
+
+_RoboNet Pretrain + Kuka Finetune (N=400)_: kuka_finetune.zip
+
+To run benchmarks for these experiments, modify the `model_path` hyperparameter in the experiment file (kuka_scratch.py) to point to the location of the downloaded model on your local machine. Then execute
+
+`rosrun foresight_rospkg run_robot.py kuka <path to experiment file> --benchmark`
+
 
 # Inverse Model
 For the inverse model experiments, we evaluate the same model, trained on both Sawyer and Franka data, on both robots. 
