@@ -52,8 +52,7 @@ https://github.com/tdinesh/iiwa_hw_fri/tree/devel_velocity_control
 
 The experiments also require the cameras to stream over ROS topics which will be picked up by the visual foresight package. Any package which publishes camera streams on ROS topics will work with the existing experiment file provided below (kuka_scratch.py) as long as the topics are specified in the ‘camera_topics’ hyperparameter. We used the usb_cam package:
 http://wiki.ros.org/usb_cam
-The launch file for this library used in our experiments is available here:
-<insert>
+The launch file (kuka_camera.launch) for this library used in our experiments is available in the drive provided below.
 
 With the specific MoveIt wrapper and camera stream libraries we used, the following commands setup the Kuka experiments.
 
