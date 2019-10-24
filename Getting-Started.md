@@ -37,9 +37,14 @@ We provide code and configuration files for training the inverse models and vide
 
 Below is an example command for training a 4 copies of the same model on on various amounts of the sawyer data present in RoboNet. The configuration file is provided [here](https://github.com/SudeepDasari/RoboNet/blob/master/robonet_experiments/gpu/sawyer_grid_search.yaml).
 ```
-# note this should be the folder containing the hdf5 folder you unzipped earlier
+# note this should point to the folder containing the hdf5 folder you unzipped earlier
 export DATA_DIR=/path/to/robonet/folder
+
+# experiment checkpoints will be saved in your ~/ray_results folder
+python scripts/train_model.py robonet_experiments/gpu/sawyer_grid_search.yaml
 ```
+
+Our code automatically logs and saves image and scalar summaries during training. You may view the logging output individually in the file-system, or - for convenience - use tensorboard (command is `tensorboard --logdir ~/ray_results/<name>/exp_file`).
 
 # Loading Data into TensorFlow
 At some point you may want to use RoboNet for training your own models. For this use case, we provide general purpose code for loading data from RoboNet into tensorflow. Below is example code for loading image-state-action batches from the train set:
