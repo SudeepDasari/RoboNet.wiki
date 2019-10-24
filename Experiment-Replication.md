@@ -1,4 +1,4 @@
-# TODO: upload a zip folder with models + hparam file for each experiment in the paper, and then describe how to reproduce it on the RoboNet wiki
+We've provided hyperparameter files and models for replicating our results in the RoboNet paper. You can load the models with the code provided in RoboNet. However, you will need to install the latest version [visual foresight](https://github.com/SudeepDasari/visual_foresight) codebase in order to perform control experiments on the robot.
 
 # Visual Foresight
 
