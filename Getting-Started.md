@@ -33,10 +33,39 @@ sawyer_files = sawyer_data.get_shuffled_files()                     # gets shuff
 ```
 
 # Training Models on RoboNet
+We provide code and configuration files for training the inverse models and video prediction models that were tested in the RoboNet paper. The training 'entry point' is `scripts/train_model.py`. The configuration files contain all the model and data hyper-parameters needed for a run. They can also script grid searches, which is useful when exploring new models. 
 
+Below is an example command for training a 4 copies of the same model on on various amounts of the sawyer data present in RoboNet. The configuration file is provided [here](https://github.com/SudeepDasari/RoboNet/blob/master/robonet_experiments/gpu/sawyer_grid_search.yaml).
+```
+# note this should be the folder containing the hdf5 folder you unzipped earlier
+export DATA_DIR=/path/to/robonet/folder
+```
 
 # Loading Data into TensorFlow
-At some point you may want to use RoboNet for training your own models. For this use case, we provide general purpose code for loading data from RoboNet into tensorflow. 
+At some point you may want to use RoboNet for training your own models. For this use case, we provide general purpose code for loading data from RoboNet into tensorflow. Below is example code for loading image-state-action batches from the train set:
+```
+from robonet.datasets import load_metadata
+from robonet.datasets.robonet_dataset import RoboNetDataset
+import tensorflow as tf
+
+
+# load and filter robonet database
+database = load_metadata('/path/to/hdf5')
+database = database[database['adim'] == 4]
+
+# create data loader object and grab train/val image tensors
+data = RoboNetDataset(batch_size=16, dataset_files_or_metadata=database)
+train_images = data['images']                                  # images, states, and actions are from paired
+train_actions = data['actions']
+train_states = data['states']
+val_images = data['images', 'val']                             # can easily get val/test tensors using indexing syntax
+
+s = tf.Session()
+img_batch, act_batch, state_batch = s.run([train_images, train_actions, train_states], feed_dict=data.build_feed_dict('train'))
+print('image batch shape (B, T, N_VIEWS, H, W, C):', img_batch.shape)
+print('robot state batch shape (B, T, STATE_DIM):', state_batch.shape)
+print('action batch shape (B, T - 1, ACTION_DIM):', act_batch.shape)
+```
 
 # Contributing Data
 We encourage users to consider contributing data back into the RoboNet pool. **Any** data would be helpful, regardless of the collection policy used or robot morphology. However, there are certainly some best practices to follow in able to get useful visual data. Namely, make sure that the workspace is clearly visible in every camera angle, and that there are few "wasted pixels" out of the work area. For new users, [here](https://docs.google.com/document/d/1JBKPye4ABGBVQqj6RPL5yw3IKBhpO4FJIZoLzzP0d5Q/edit?usp=sharing) is some documentation for our Sawyer environment at Berkeley, along with some general resources and advice.
