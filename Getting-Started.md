@@ -3,23 +3,24 @@ We've provided some basic tutorials for how to browse and filter the dataset, lo
 # Installation and Downloading RoboNet
 Installing the RoboNet repository is simple. If you're only interested in using the data and training models, your best option is to create a fresh python3 virtual environment and installing the RoboNet repository into it. 
 ```
+sudo apt-get install ffmpeg
 git clone https://github.com/SudeepDasari/RoboNet.git
 cd RoboNet
 pip install -r requirements.txt
 python setup.py develop
 ```
 
-The handy gdown utility makes downloading RoboNet easy! Try:
+The handy gdown utility makes downloading RoboNet (without a browser) easy! Try:
 ```
 pip install gdown
 gdown https://drive.google.com/a/andrew.cmu.edu/uc?id=1BkqHzfRkfzgzCfc73NbNnPMK_rg3i1n9&export=download
 tar -xzvf robonet_v3.tar.gz
 ```
 
-RoboNet is a **large** dataset. If you'd like to get started ASAP with a small testing sample, you can download a small subset (~100M) as well. 
+RoboNet is a **large** dataset: currently it is a 36GB download. If you'd like to get started ASAP with a small testing sample, you can download a small subset (~100M). 
 ```
-gdown <LINK>
-tar -xvzf robonet_sample.tar.gz
+gdown https://drive.google.com/uc?id=1YX2TgT8IKSn9V4wGCwdzbRnS53yicV2P&export=download
+tar -xvzf robonet_sampler.tar.gz
 ```
 
 # Viewing the Database
@@ -31,8 +32,13 @@ sawyer_data = all_robonet[all_robonet['robot'] == 'sawyer']         # pythonic f
 sawyer_files = sawyer_data.get_shuffled_files()                     # gets shuffled list of sawyer files
 ```
 
-# Loading Data into TensorFlow
-At some point you'll likely want to use this data for training models. 
+# Training Models on RoboNet
 
-# Building a Robotics Environment
-ADD LINK
+
+# Loading Data into TensorFlow
+At some point you may want to use RoboNet for training your own models. For this use case, we provide general purpose code for loading data from RoboNet into tensorflow. 
+
+# Contributing Data
+We encourage users to consider contributing data back into the RoboNet pool. **Any** data would be helpful, regardless of the collection policy used or robot morphology. However, there are certainly some best practices to follow in able to get useful visual data. Namely, make sure that the workspace is clearly visible in every camera angle, and that there are few "wasted pixels" out of the work area. For new users, [here](https://docs.google.com/document/d/1JBKPye4ABGBVQqj6RPL5yw3IKBhpO4FJIZoLzzP0d5Q/edit?usp=sharing) is some documentation for our Sawyer environment at Berkeley, along with some general resources and advice.
+
+If you have data you'd like to contribute, please fill out our [data submission form](https://docs.google.com/forms/d/e/1FAIpQLSeV1XGvPQ6xTyEKGoTIbJWbKOCsUJ4gTRJ5fOQMWmlBowQwQQ/viewform). 
