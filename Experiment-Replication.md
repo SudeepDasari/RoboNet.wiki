@@ -38,6 +38,8 @@ _Franka (N=400):_ https://drive.google.com/open?id=1AFg2wSko1cvIu84WZlHLMjh8xJ9G
 
 _Robonet Pretrain + Franka Finetune (N=400):_ https://drive.google.com/open?id=1mt8CmFO6Jalfek5T4Scd7EL-tPSoV5RK
 
+_Inverse Model:_ https://drive.google.com/open?id=1OKFFkbsx3qHlmorYJybSRTyBh0eJnnW0
+
 
 The code can be run by executing:
 
