@@ -36,7 +36,7 @@ _Franka (N=8000):_ https://drive.google.com/open?id=1mi5vBRGYoDy9oCODR78k0pnzFN6
 
 _Franka (N=400):_ https://drive.google.com/open?id=1AFg2wSko1cvIu84WZlHLMjh8xJ9GD71O
 
-_Robonet Pretrain + Franka Finetune (N=400):_ https://drive.google.com/open?id=1mt8CmFO6Jalfek5T4Scd7EL-tPSoV5RK
+_RoboNet Pretrain + Franka Finetune (N=400):_ https://drive.google.com/open?id=1mt8CmFO6Jalfek5T4Scd7EL-tPSoV5RK
 
 _Inverse Model:_ https://drive.google.com/open?id=1OKFFkbsx3qHlmorYJybSRTyBh0eJnnW0
 
@@ -95,6 +95,20 @@ _RoboNet Pretrain + Kuka Finetune (N=400)_: kuka_finetune.zip
 To run benchmarks for these experiments, modify the `model_path` hyperparameter in the experiment file (kuka_scratch.py) to point to the location of the downloaded model on your local machine. Then execute
 
 `rosrun foresight_rospkg run_robot.py kuka <path to experiment file> --benchmark`
+
+## Baxter
+
+The experiment files and models for each of the Baxter experiments can be found at:
+
+_Baxter (N=300):_ https://drive.google.com/open?id=1ABqUZ3oI43ncdTdu1RDo8laXQJ-scxH4
+
+_Pre-train on Sawyer, finetune on Baxter data (N=300):_ https://drive.google.com/open?id=1QulG0gfXc4TM1DC3HvhJdSNMZWyFoZNJ
+
+_Pretrain on RoboNet **without** Baxter data, finetune on Baxter data (N=300):_ https://drive.google.com/open?id=1qgc9FWsos2Vnxgw-7xQg_lzUHc0LgDBG
+
+The code can be run by executing:
+
+`rosrun foresight_rospkg run_robot.py baxter <path to experiment file> --benchmark`
 
 
 # Inverse Model
